@@ -24,6 +24,30 @@
           "value": "完全平衡的拉丁矩形给出坐标投影为双射的 ℓ₁ 等距集。这个下界说明该族等距集中的符号数至多为维数的两倍。"
         }
       },
+      "review": {
+        "boundary_cases": "When n = 1 the empty pair sum is zero and k = 1. The endpoint k = n is also included.",
+        "correspondence": {
+          "conclusion": "The Lean target concludes n ≤ 2k for each such rectangle, equivalently the paper’s k ≥ n/2.",
+          "correspondence": "Shifting labels by one preserves differences and pair order. Summing exactly the rational deviations preserves the zero-imbalance condition.",
+          "definitions": "The array, row inverses, symbol distance and rational pair-deviation sum implement §2 and its Two dictionaries paragraph on printed p. 3.",
+          "hypotheses": "The Lean premises impose 1 ≤ k ≤ n and I(L) = 0, and the carrier imposes injectivity along every row and column.",
+          "reviewer": "site-review-LXyTY6PA77uFITBXG3qk5lF2J_dik9CrWg_Hg6O5Kpk",
+          "scope": "The target covers all positive-size Latin rectangles in question (5), using the coordinate bijections derived from the Latin row condition.",
+          "source_statement": "Li and Ganesh, arXiv:2611.06003v1, §10 question (5), printed p. 17, request a direct proof that perfect balance forces k ≥ n/2 using the coordinate bijections."
+        },
+        "dependencies": "The target uses Mathlib finite types, equivalences, finite sums and rational arithmetic. The candidate imports the pinned TrureTuring theorem for the proof.",
+        "domains": "The sizes are natural numbers, rows are indexed by Fin k, and columns and symbols by Fin n. Distances and imbalances are rational.",
+        "evidence": {
+          "audit_sha256": "13d417fb9c2a43737ab1efa9e6fb2327ffa3a20f39084702805ad2c82b77b9e8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "87e09ec0161e999aa48391a3c442e23b53a0485423aa941d1fb7cdcc72d6338b"
+        },
+        "nonvacuity": "Cyclic Latin rows give a legal rectangle at every allowed size. At k = 1 and n = 2 a single row with its two symbols is perfectly balanced.",
+        "preparer": "site-publication-e34b0db2f6d19b9e2ea1039e1e0ede75e9f3c351",
+        "reviewer": "site-review-LXyTY6PA77uFITBXG3qk5lF2J_dik9CrWg_Hg6O5Kpk",
+        "source_sha256": "a7acb8a58afad2ba8dbaab9d739717c10b00522b1344201bda84059c740dfdfa",
+        "target_digest": "56662ebe219a7782407ea9c77f5420322f9f15291093b067639612609feb4aa0"
+      },
       "source": {
         "authors": [
           "Zhengyu Li",
@@ -35,7 +59,7 @@
         "revision": "e34b0db2f6d19b9e2ea1039e1e0ede75e9f3c351",
         "sha256": "a7acb8a58afad2ba8dbaab9d739717c10b00522b1344201bda84059c740dfdfa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "56662ebe219a7782407ea9c77f5420322f9f15291093b067639612609feb4aa0"
     }
   }
