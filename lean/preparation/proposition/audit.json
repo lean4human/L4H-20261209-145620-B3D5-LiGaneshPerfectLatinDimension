@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero sizes are excluded by the size premises, and the endpoint k = n remains in the quantified range.",
+      "clause": "positive-sizes",
+      "conclusion": "These binders set the range for the implication from perfect balance to the numeric dimension bound.",
+      "definitions": "The size variables count rows and columns respectively, and Fin n represents the n symbols.",
+      "dependencies": "The size range uses natural-number order and Fin types, with no further premise on the size pair.",
+      "hypotheses": "The two explicit premises 0 < k and k ≤ n also imply 0 < n, giving precisely 1 ≤ k ≤ n.",
+      "nonvacuity": "For each allowed size, the first k rows of the cyclic Latin square give a legal input rectangle.",
+      "quantifiers": "The target ranges over every pair of natural sizes and then every Latin rectangle at those sizes.",
+      "scope_and_credit": "The rectangular domain comes from Li and Ganesh §2 and supplies the domain of their question (5).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single row satisfies column injectivity automatically, while its row must still be a permutation.",
+      "clause": "latin-rectangle",
+      "conclusion": "The subtype ranges over exactly the arrays meeting both conditions, as required by the original problem.",
+      "definitions": "The array maps a row and column to a symbol, and the subtype carries both injectivity conditions.",
+      "dependencies": "This carrier uses only the finite index types and Function.Injective for the two directions of the array.",
+      "hypotheses": "The row condition forbids equal entries in distinct columns, and the column condition forbids equal entries in distinct rows.",
+      "nonvacuity": "The cyclic addition array modulo n, restricted to k rows with k ≤ n, is injective in both required directions.",
+      "quantifiers": "Every row index i and every column index j is checked for injectivity along its respective dimension.",
+      "scope_and_credit": "The two no-repetition requirements are those stated by Li and Ganesh at the start of §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the inverse is the unique permutation of a singleton and gives the sole occupied column.",
+      "clause": "coordinate-bijections",
+      "conclusion": "The result type Equiv.Perm (Fin n) makes each map c_i a bijection, as requested in question (5).",
+      "definitions": "The entries of row i map columns to symbols, so its inverse maps each symbol to its occupied column.",
+      "dependencies": "Finite.injective_iff_bijective supplies the row bijection and Equiv.symm takes its inverse.",
+      "hypotheses": "Row injectivity on Fin n yields bijectivity because the domain and codomain are the same finite type.",
+      "nonvacuity": "Even the one-row rectangle with entries 1, 2 has a coordinate bijection on both symbols.",
+      "quantifiers": "For each legal rectangle and every row i, the resulting equivalence is defined on every symbol u.",
+      "scope_and_credit": "The row and point descriptions agree with Li and Ganesh §2, Two dictionaries, and with the method named in §10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-based to zero-based shift cancels in each difference, and a symbol has distance zero to itself.",
+      "clause": "pair-distance",
+      "conclusion": "Casting the column labels to rationals before subtraction gives the paper’s exact ℓ₁ distance.",
+      "definitions": "Each summand is the absolute difference between the columns occupied by u and v in that row.",
+      "dependencies": "The definition uses positions, Fin values, rational absolute value and the finite sum over all rows.",
+      "hypotheses": "Each column is taken from the inverse row permutation of the same input Latin rectangle.",
+      "nonvacuity": "In the one-row rectangle with entries 1, 2, the two distinct symbols have distance one in both index conventions.",
+      "quantifiers": "The distance is defined for any two symbols u and v and the sum visits every row exactly once.",
+      "scope_and_credit": "This is the symbol distance d defined by Li and Ganesh in §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the sum is zero because there are no distinct pairs, regardless of the value of t.",
+      "clause": "imbalance",
+      "conclusion": "For a finite sum of nonnegative deviations, zero is equivalent to every distinct pair having the common distance t.",
+      "definitions": "Each term is the absolute deviation of d(u,v) from t = k(n+1)/3, with division in ℚ.",
+      "dependencies": "The comparison uses the explicit rational center in §2 and the order on Fin n to count pairs.",
+      "hypotheses": "The final proposition uses the exact zero value of this sum as the perfect-balance premise.",
+      "nonvacuity": "At k = 1 and n = 2, the sole distinct pair has distance one and the center is also one, so I(L) is zero.",
+      "quantifiers": "The double sum with u < v includes exactly one term for each unordered pair of distinct symbols.",
+      "scope_and_credit": "The definition is the imbalance of Li and Ganesh §2 and specializes it to perfect balance in §10 question (5).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the sizes force k = 1 and the bound holds. At k = n the dimension inequality holds as well.",
+      "clause": "dimension-bound",
+      "conclusion": "The implication concludes n ≤ 2k, equivalent to the stated real inequality k ≥ n/2 by multiplying by the positive number two.",
+      "definitions": "Perfect balance is zero rational imbalance, and the row count k is the dimension of the paper’s point model.",
+      "dependencies": "The frozen proposition depends on Mathlib finite arithmetic. The cited direct proof uses a row bijection in its finite cut-energy argument.",
+      "hypotheses": "The hypotheses are positive sizes with k ≤ n, the two Latin conditions, and zero imbalance. Coordinate bijections follow from the row condition.",
+      "nonvacuity": "The balanced one-row rectangle with two symbols realizes equality, so the premise holds in a case with a nonempty pair sum.",
+      "quantifiers": "The proposition requires the bound for every legal pair of sizes and for every perfectly balanced rectangle of those sizes.",
+      "scope_and_credit": "Li and Ganesh posed question (5) for Latin rectangles. TrureTuring contributors supplied the matching direct proof at the pinned declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "87e09ec0161e999aa48391a3c442e23b53a0485423aa941d1fb7cdcc72d6338b",
+  "repository": "lean4human/L4H-20261209-145620-B3D5-LiGaneshPerfectLatinDimension",
+  "reviewer_operation": "site-review-LXyTY6PA77uFITBXG3qk5lF2J_dik9CrWg_Hg6O5Kpk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 10 question (5) and the definitions in §2 of Li–Ganesh arXiv:2611.06003v1 account for the complete statement. The frozen README and Lean target agree on the size range, both Latin conditions, inverse row bijections, the distance over all rows, the rational imbalance over distinct unordered pairs and the positive implication. The singleton remains covered by the empty sum. The cited proof meets the requested direct use of the coordinate bijections by using the first row permutation in its finite cut-energy estimate.",
+  "source_digest": "a7acb8a58afad2ba8dbaab9d739717c10b00522b1344201bda84059c740dfdfa",
+  "target_id": "proposition"
+}

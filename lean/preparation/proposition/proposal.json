@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(k,n\\) be positive integers with \\(k\\le n\\), and let \\(L\\) be a \\(k\\times n\\) Latin rectangle on the symbols \\([n]=\\{1,\\ldots,n\\}\\).",
+      "id": "positive-sizes",
+      "lean_fragment": "  ∀ (k n : ℕ), 0 < k → k ≤ n →\n    ∀ L : LiGaneshPerfectLatinDimension.LatinRectangle k n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Latin rectangle has no repeated symbol in any row or column.",
+      "id": "latin-rectangle",
+      "lean_fragment": "def LiGaneshPerfectLatinDimension.LatinRectangle (k n : ℕ) :=\n  {L : Fin k → Fin n → Fin n //\n    (∀ i, Function.Injective (L i)) ∧ ∀ j, Function.Injective (fun i => L i j)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each row is a permutation of \\([n]\\), and \\(c_i\\) is the inverse of that row permutation.",
+      "id": "coordinate-bijections",
+      "lean_fragment": "noncomputable def LiGaneshPerfectLatinDimension.positions {k n : ℕ}\n    (L : LiGaneshPerfectLatinDimension.LatinRectangle k n) (i : Fin k) :\n    Equiv.Perm (Fin n) :=\n  (Equiv.ofBijective (L.val i) (Finite.injective_iff_bijective.mp (L.property.1 i))).symm",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d(u,v)=\\sum_{i=1}^{k}|c_i(u)-c_i(v)|,\\qquad",
+      "id": "pair-distance",
+      "lean_fragment": "noncomputable def LiGaneshPerfectLatinDimension.pairDistance {k n : ℕ}\n    (L : LiGaneshPerfectLatinDimension.LatinRectangle k n) (u v : Fin n) : ℚ :=\n  ∑ i, |((LiGaneshPerfectLatinDimension.positions L i u).val : ℚ) -\n    (LiGaneshPerfectLatinDimension.positions L i v).val|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "I(L)=\\sum_{1\\le u<v\\le n}\\left|d(u,v)-\\frac{k(n+1)}{3}\\right|.\n\\]\nThe rectangle is perfectly balanced when \\(I(L)=0\\).",
+      "id": "imbalance",
+      "lean_fragment": "noncomputable def LiGaneshPerfectLatinDimension.imbalance {k n : ℕ}\n    (L : LiGaneshPerfectLatinDimension.LatinRectangle k n) : ℚ :=\n  ∑ u, ∑ v, if u < v then\n    |LiGaneshPerfectLatinDimension.pairDistance L u v - (k : ℚ) * (n + 1) / 3|\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rectangle is perfectly balanced when \\(I(L)=0\\). Use the bijectivity of the coordinate maps \\(c_i\\) to show that every perfectly balanced \\(L\\) satisfies \\(k\\ge n/2\\), equivalently \\(n\\le 2k\\).",
+      "id": "dimension-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (k n : ℕ), 0 < k → k ≤ n →\n    ∀ L : LiGaneshPerfectLatinDimension.LatinRectangle k n,\n      LiGaneshPerfectLatinDimension.imbalance L = 0 → n ≤ 2 * k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e34b0db2f6d19b9e2ea1039e1e0ede75e9f3c351",
+  "reading": {
+    "en": {
+      "contribution": "The target states the necessary inequality n ≤ 2k uniformly for every positive-size perfectly balanced Latin rectangle.",
+      "credit": "Zhengyu Li and Vijay Ganesh posed §10 question (5) in arXiv:2611.06003v1. TrureTuring contributors proved it in PerfectBalanceDimension.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "Perfect balance makes the symbol points ℓ₁-equilateral with bijective coordinate projections. Li and Ganesh ask what this added structure forces about the number of rows.",
+      "statement": "Let \\(k,n\\) be positive integers with \\(k\\le n\\), and let \\(L\\) be a \\(k\\times n\\) Latin rectangle on the symbols \\([n]=\\{1,\\ldots,n\\}\\). For a symbol \\(u\\), let \\(c_i(u)\\) be its column in row \\(i\\). Define the distance and imbalance by\n\\[\nd(u,v)=\\sum_{i=1}^{k}|c_i(u)-c_i(v)|,\\qquad\nI(L)=\\sum_{1\\le u<v\\le n}\\left|d(u,v)-\\frac{k(n+1)}{3}\\right|.\n\\]\nThe rectangle is perfectly balanced when \\(I(L)=0\\). Use the bijectivity of the coordinate maps \\(c_i\\) to show that every perfectly balanced \\(L\\) satisfies \\(k\\ge n/2\\), equivalently \\(n\\le 2k\\).",
+      "title": "Dimension bound for perfectly balanced Latin rectangles (Li–Ganesh, question 5)"
+    },
+    "zh": {
+      "contribution": "冻结命题对所有正尺寸的完全平衡拉丁矩形统一陈述必要条件 n ≤ 2k。",
+      "credit": "Zhengyu Li 和 Vijay Ganesh 在 arXiv:2611.06003v1 第 10 节第 (5) 问提出该命题。TrureTuring 贡献者在提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 PerfectBalanceDimension.result 中给出直接证明。",
+      "motivation": "完全平衡使符号点组成坐标投影为双射的 ℓ₁ 等距集。Zhengyu Li 和 Vijay Ganesh 询问这种结构对行数施加什么限制。",
+      "statement": "设 \\(k,n\\) 为正整数且 \\(k\\le n\\)，令 \\(L\\) 为符号集 \\([n]=\\{1,\\ldots,n\\}\\) 上的 \\(k\\times n\\) 拉丁矩形。记 \\(c_i(u)\\) 为符号 \\(u\\) 在第 \\(i\\) 行所在的列。定义距离和不平衡度\n\\[\nd(u,v)=\\sum_{i=1}^{k}|c_i(u)-c_i(v)|,\\qquad\nI(L)=\\sum_{1\\le u<v\\le n}\\left|d(u,v)-\\frac{k(n+1)}{3}\\right|.\n\\]\n当 \\(I(L)=0\\) 时，称 \\(L\\) 完全平衡。利用坐标映射 \\(c_i\\) 的双射性，证明每个完全平衡的 \\(L\\) 都满足 \\(k\\ge n/2\\)，即 \\(n\\le 2k\\)。",
+      "title": "完全平衡拉丁矩形的维数下界（Li–Ganesh，问题 5）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-145620-B3D5-LiGaneshPerfectLatinDimension",
+  "review_scope": {
+    "boundary_cases": "When n = 1 the empty pair sum is zero and k = 1. The endpoint k = n is also included.",
+    "correspondence": {
+      "conclusion": "The Lean target concludes n ≤ 2k for each such rectangle, equivalently the paper’s k ≥ n/2.",
+      "correspondence": "Shifting labels by one preserves differences and pair order. Summing exactly the rational deviations preserves the zero-imbalance condition.",
+      "definitions": "The array, row inverses, symbol distance and rational pair-deviation sum implement §2 and its Two dictionaries paragraph on printed p. 3.",
+      "hypotheses": "The Lean premises impose 1 ≤ k ≤ n and I(L) = 0, and the carrier imposes injectivity along every row and column.",
+      "reviewer": "site-review-LXyTY6PA77uFITBXG3qk5lF2J_dik9CrWg_Hg6O5Kpk",
+      "scope": "The target covers all positive-size Latin rectangles in question (5), using the coordinate bijections derived from the Latin row condition.",
+      "source_statement": "Li and Ganesh, arXiv:2611.06003v1, §10 question (5), printed p. 17, request a direct proof that perfect balance forces k ≥ n/2 using the coordinate bijections."
+    },
+    "dependencies": "The target uses Mathlib finite types, equivalences, finite sums and rational arithmetic. The candidate imports the pinned TrureTuring theorem for the proof.",
+    "domains": "The sizes are natural numbers, rows are indexed by Fin k, and columns and symbols by Fin n. Distances and imbalances are rational.",
+    "nonvacuity": "Cyclic Latin rows give a legal rectangle at every allowed size. At k = 1 and n = 2 a single row with its two symbols is perfectly balanced.",
+    "preparer": "site-publication-e34b0db2f6d19b9e2ea1039e1e0ede75e9f3c351",
+    "reviewer": "site-review-LXyTY6PA77uFITBXG3qk5lF2J_dik9CrWg_Hg6O5Kpk",
+    "source_sha256": "a7acb8a58afad2ba8dbaab9d739717c10b00522b1344201bda84059c740dfdfa",
+    "target_digest": "56662ebe219a7782407ea9c77f5420322f9f15291093b067639612609feb4aa0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhengyu Li",
+      "Vijay Ganesh"
+    ],
+    "locator": "arXiv:2611.06003v1, §10, open problem (5), printed p. 17, with definitions in §2, printed p. 3.",
+    "path": "README.md",
+    "prior_credit": "Li and Ganesh connect perfect balance to ℓ₁ equilateral sets in §7, Remark 9. The TrureTuring contributors prove the requested bound for all positive-size Latin rectangles by using the row bijections and finite cut energies.",
+    "revision": "e34b0db2f6d19b9e2ea1039e1e0ede75e9f3c351",
+    "sha256": "a7acb8a58afad2ba8dbaab9d739717c10b00522b1344201bda84059c740dfdfa"
+  },
+  "source_digest": "a7acb8a58afad2ba8dbaab9d739717c10b00522b1344201bda84059c740dfdfa",
+  "sources": {
+    "README.md": {
+      "sha256": "a7acb8a58afad2ba8dbaab9d739717c10b00522b1344201bda84059c740dfdfa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\n/-- A rectangular array with no repetition in any row or column. -/\ndef LiGaneshPerfectLatinDimension.LatinRectangle (k n : ℕ) :=\n  {L : Fin k → Fin n → Fin n //\n    (∀ i, Function.Injective (L i)) ∧ ∀ j, Function.Injective (fun i => L i j)}\n\n/-- The column occupied by a symbol, as the inverse of its row permutation. -/\nnoncomputable def LiGaneshPerfectLatinDimension.positions {k n : ℕ}\n    (L : LiGaneshPerfectLatinDimension.LatinRectangle k n) (i : Fin k) :\n    Equiv.Perm (Fin n) :=\n  (Equiv.ofBijective (L.val i) (Finite.injective_iff_bijective.mp (L.property.1 i))).symm\n\n/-- The sum of coordinate distances between two symbols. -/\nnoncomputable def LiGaneshPerfectLatinDimension.pairDistance {k n : ℕ}\n    (L : LiGaneshPerfectLatinDimension.LatinRectangle k n) (u v : Fin n) : ℚ :=\n  ∑ i, |((LiGaneshPerfectLatinDimension.positions L i u).val : ℚ) -\n    (LiGaneshPerfectLatinDimension.positions L i v).val|\n\n/-- The sum of absolute deviations over unordered pairs of distinct symbols. -/\nnoncomputable def LiGaneshPerfectLatinDimension.imbalance {k n : ℕ}\n    (L : LiGaneshPerfectLatinDimension.LatinRectangle k n) : ℚ :=\n  ∑ u, ∑ v, if u < v then\n    |LiGaneshPerfectLatinDimension.pairDistance L u v - (k : ℚ) * (n + 1) / 3|\n    else 0\n\n/-- Li–Ganesh, Section 10, open problem (5). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k n : ℕ), 0 < k → k ≤ n →\n    ∀ L : LiGaneshPerfectLatinDimension.LatinRectangle k n,\n      LiGaneshPerfectLatinDimension.imbalance L = 0 → n ≤ 2 * k\n",
+    "state": "preparing",
+    "target_digest": "56662ebe219a7782407ea9c77f5420322f9f15291093b067639612609feb4aa0"
+  },
+  "target_id": "proposition"
+}
